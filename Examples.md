@@ -17,7 +17,7 @@ Element node = new Element();
 Creating single tree:
 
 ```
-Element tree = new AElement();
+Element tree = new Element();
 Element child1 = new Element();
 Element child2 = new Element();
 Element child3 = new Element();
@@ -34,9 +34,9 @@ Adding childs with the constructor:
 
 ```
 Element tree = new Element(null, null, 
-    new AElement(),
-    new AElement(),
-    new AElement()
+    new Element(),
+    new Element(),
+    new Element()
 );
 ```
 
@@ -147,7 +147,7 @@ Element treeFromMemoryStream = await Element.LoadAsync(someMemoryStream, cancell
 Creating string from a node (i.e. to display it's metadata and data):
 
 ```
-AElement node = tree[1][3][7];
+Element node = tree[1][3][7];
 string nodeString = node.ToString();
 ```
 
@@ -159,7 +159,7 @@ string treeString = tree.TreeToString();
 
 ## Stream compatibility 
 
-More Arborium tree can be saved into the same stream/file:
+More Promptuarium tree can be saved into the same stream/file:
 
 ```
 using (MemoryStream stream = new MemoryStream())
@@ -251,7 +251,7 @@ let longValue = 100L
 
 let tree = Element()
 tree.Add(Element(Data.FromDateTime(System.DateTime.Now), null))
-tree.MetaData <- Data.FromUtf8String("Hello Arborium Demo")
+tree.MetaData <- Data.FromUtf8String("Hello Promptuarium Demo")
 tree.[0].MetaData <- Data.FromLong(longValue)
 
 let base64EncodedTree = tree.ToBase64StringAsync() |> Async.AwaitTask
